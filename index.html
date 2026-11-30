@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OWASHASHA · Yazaime BY XOLO</title>
+<meta name="description" content="OWASHASHA (aka Win Win) · Yazaime BY XOLO · Urban Soul Creole. Clip, Spotify, Deezer, YouTube.">
+<meta property="og:title" content="OWASHASHA (aka Win Win) · Yazaime BY XOLO">
+<meta property="og:image" content="https://cyril-le-lui.github.io/owashasha/m/cover_1_affiche.webp">
+<meta property="og:type" content="music.song">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#141110;--paper:#efe7d6;--soft:rgba(239,231,214,.78);--red:#d6372b;--line:rgba(239,231,214,.16);
+ --display:'Anton','Impact','Arial Narrow',sans-serif;--body:'Archivo Narrow','Arial Narrow','Helvetica Neue',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--paper);font-family:var(--body)}
+.bg{position:fixed;inset:-40px;background:url(m/cover_1_affiche.webp) center/cover;filter:blur(44px) brightness(.28) saturate(1.2);z-index:0}
+.page{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 28px 36px}
+header{text-align:center;margin-bottom:24px}
+h1{font-family:var(--display);font-weight:400;color:var(--red);font-size:clamp(64px,12vw,148px);line-height:.88;margin:0}
+.meta{margin-top:8px;font-weight:700;font-size:17px}
+.meta span{color:var(--soft);font-weight:400}
+.date{margin-top:6px;color:var(--red);font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:34px;align-items:start}
+.clip{position:relative;background:#000;aspect-ratio:16/9;box-shadow:0 26px 50px rgba(0,0,0,.6)}
+.clip video{width:100%;height:100%;display:block}
+.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.yplay{position:absolute;inset:0;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55));color:var(--paper);font:700 16px var(--body);letter-spacing:.04em;cursor:pointer}
+.yplay span{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--red);font-size:30px;padding-left:5px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.yplay:hover span{filter:brightness(1.1)}
+.yplay:focus-visible{outline:2px solid var(--paper);outline-offset:-4px}
+.sndf{position:fixed;z-index:20;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;align-items:center;gap:8px;border:1.5px solid var(--red);border-radius:24px;background:rgba(20,17,16,.88);backdrop-filter:blur(6px);color:var(--paper);font:700 14px var(--body);padding:10px 16px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.sndf.on{border-color:var(--line)}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}.eq i{width:3px;height:4px;background:var(--red);border-radius:1px}
+.sndf.on .eq i{animation:eq .9s ease-in-out infinite}.sndf.on .eq i:nth-child(2){animation-delay:.2s}.sndf.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){.sndf.on .eq i{animation:none;height:10px}}
+.sndf:focus-visible,.cta:focus-visible,.ln:focus-visible,.down:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.about{margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--soft);max-width:60ch}
+.about b{color:var(--paper)}
+@media (max-width:820px){.story h3{font-size:30px;margin-top:4px}.story p{font-size:15px}}
+.cta{display:block;width:100%;border:0;border-radius:6px;background:var(--red);color:var(--paper);font:700 18px var(--body);padding:15px 16px;text-align:center;text-decoration:none;cursor:pointer;letter-spacing:.02em}
+.cta:hover{filter:brightness(1.08)}
+.notify{background:rgba(239,231,214,.07);border:1px solid var(--line);border-radius:8px;padding:16px}
+.notify p{margin:0 0 10px;font-weight:700;font-size:17px}
+.notify p small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
+.notify form{display:flex;gap:8px}
+.notify input{flex:1;min-width:0;border:1px solid var(--line);background:rgba(20,17,16,.7);color:var(--paper);border-radius:6px;padding:12px;font:16px var(--body)}
+.notify .cta{width:auto;padding:12px 16px;font-size:16px;white-space:nowrap}
+.sub{margin:8px 0 0;font-size:14px;color:var(--soft);text-align:center}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:22px 0 8px;font-weight:700}
+.links{display:grid;gap:8px}
+.ln{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:6px;background:rgba(239,231,214,.07);border:1px solid var(--line);color:var(--paper);text-decoration:none;font-weight:700;font-size:16px}
+.ln svg{width:26px;height:26px;flex:none;fill:var(--paper)}
+.ln .nm{flex:1}
+.ln .bt{border:1.5px solid var(--red);color:var(--paper);border-radius:16px;padding:6px 13px;font-size:13px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.ln:hover .bt{background:var(--red)}
+.ln.yt .bt{background:var(--red)}
+.ln.soon .bt{border-color:var(--line);color:var(--soft)}
+.story h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin:18px 0 4px;color:var(--paper);letter-spacing:.01em}
+.story .l2{margin:0 0 12px;color:var(--red);font-weight:700;font-size:17px}
+.story p{margin:0 0 12px;font-size:16px;line-height:1.55;color:var(--soft);max-width:62ch}
+.story p b{color:var(--paper)}
+.story q{font-style:italic;color:var(--paper)}
+.story .more{display:none}.story.open .more{display:block}
+.rd{border:0;background:none;color:var(--paper);font:700 15px var(--body);padding:0;cursor:pointer;border-bottom:1.5px solid var(--red)}
+.soc{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.soc span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-right:auto}
+.soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--paper)}
+.soc a:hover{border-color:var(--red);color:var(--red)}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cred{margin-top:14px;padding-bottom:64px;font-size:13px;line-height:1.5;color:var(--soft)}
+.m-only{display:none}
+@media (max-width:820px){.page{padding:calc(env(safe-area-inset-top,0px) + 52px) 16px 28px}header{margin-bottom:14px}h1{font-size:66px}.meta{font-size:15px}
+ .grid{grid-template-columns:1fr;gap:16px}.d-only{display:none}.m-only{display:block}.about{font-size:15px;margin-top:4px}
+ .notify form{flex-direction:column}.notify .cta{width:100%}}
+.hero{display:none}
+@media (max-width:820px){
+ .hero{display:block;position:relative;height:80svh;min-height:500px;overflow:hidden;background:#000;z-index:2}
+ .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08)}
+ .hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(20,17,16,.96) 100%)}
+ .hero::after{content:'';position:absolute;inset:0;z-index:1;opacity:.1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+ .ht{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 22px);margin:0;text-align:center;font-family:var(--display);font-weight:400;color:var(--red);font-size:19.5vw;line-height:.86;letter-spacing:.005em}
+ .hb{position:absolute;z-index:2;left:16px;right:16px;bottom:22px;text-align:center}
+ .hb p{margin:0;font-weight:700;font-size:15px}.hb .hd{margin-top:4px;color:var(--red);letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+ .down{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:16px;color:var(--paper);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+ .down span{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--red);border-radius:50%;font-size:22px;animation:bob 1.8s ease-in-out infinite}
+ @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+ @media (prefers-reduced-motion:reduce){.down span{animation:none}}
+ header{display:none}
+ .page{padding-top:18px}
+ .grid{display:flex;flex-direction:column;align-items:stretch}.grid>div{display:contents}
+ #primary{order:1}#lh{order:2;margin-top:14px}#links{order:3}.clip{order:4;margin-top:22px}#story{order:5;margin-top:6px}.soc{order:6}.cred{order:7}
+ .story h3{margin-top:0}
+}
+</style>
+</head>
+<body>
+<section class="hero" aria-label="OWASHASHA">
+  <video src="m/hero_720.mp4" poster="m/hero_720.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <h1 class="ht">OWASHASHA</h1>
+  <div class="hb"><p>aka Win Win · Yazaime BY XOLO</p><p class="hd" id="hdate"></p>
+    <a class="down" href="#start" id="down">Écouter<span aria-hidden="true">↓</span></a></div>
+</section>
+<div class="bg" aria-hidden="true"></div>
+<main class="page" id="start">
+  <header><h1>OWASHASHA</h1><div class="meta">aka Win Win · XOLO · Yazaime BY XOLO <span>· Urban Soul Creole</span></div><div class="date" id="date"></div></header>
+  <div class="grid">
+    <div>
+      <div class="clip"><iframe src="https://www.youtube.com/embed/ntjHAsZvC4Y?rel=0&playsinline=1" title="OWASHASHA (aka Win Win) · Yazaime BY XOLO · clip officiel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+      <div class="story" id="story"></div>
+    </div>
+    <div>
+      <div id="primary"></div>
+      <h2 id="lh"></h2>
+      <div class="links" id="links"></div>
+      
+      <div class="soc"><span>Suivre XOLO</span>
+        <a href="https://www.instagram.com/xolo_music/" target="_blank" rel="noopener" aria-label="Instagram @xolo_music"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+        <a href="https://youtu.be/ntjHAsZvC4Y" target="_blank" rel="noopener" aria-label="YouTube BYXOLO"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@iam_xolo_music" target="_blank" rel="noopener" aria-label="TikTok @iam_xolo_music"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4.5c.7 2.6 2.4 4 5 4.3"/></svg></a>
+      </div>
+      <div class="cred">AI Interpret singing in French Antillean Creole · Auteur : Cyril d'Alexis // Composition : Cyril d'Alexis assisted by AI</div>
+    </div>
+  </div>
+</main>
+<script>
+const LOGO = {
+  YouTube:'<svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+  'Apple Music':'<svg viewBox="0 0 24 24"><path d="M17 3v11.6a3 3 0 1 1-2-2.8V7.3l-6 1.4v7.9a3 3 0 1 1-2-2.8V5.4z"/></svg>',
+  Spotify:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.7.7 0 0 1-1 .2c-2.6-1.6-5.9-2-9.8-1.1a.7.7 0 1 1-.3-1.4c4.2-1 7.9-.5 10.8 1.3.3.2.4.6.3 1zm1.3-2.9a.9.9 0 0 1-1.2.3c-3-1.8-7.4-2.3-10.9-1.3a.9.9 0 1 1-.5-1.7c4-1.2 8.9-.6 12.3 1.5.4.3.5.8.3 1.2zm.1-3c-3.5-2.1-9.4-2.3-12.8-1.3a1 1 0 1 1-.6-2c3.9-1.2 10.4-.9 14.5 1.5a1 1 0 0 1-1.1 1.8z"/></svg>',
+  Deezer:'<svg viewBox="0 0 24 24"><path d="M2 17h4v2H2zm5 0h4v2H7zm5 0h4v2h-4zm5 0h5v2h-5zM7 14h4v2H7zm5 0h4v2h-4zm5 0h5v2h-5zM12 11h4v2h-4zm5 0h5v2h-5zm0-3h5v2h-5zm0-3h5v2h-5z"/></svg>'
+};
+const STORY = `<h3>« Tonbé. Lévé. Sizé. »</h3><p class="l2">Des années de chutes et de rebonds, racontées en créole.</p>
+<p><b>OWASHASHA (aka Win Win)</b> est la chanson de quelqu'un qui a pris des coups et qui est toujours debout. Trois mots créoles en font le refrain, et une phrase revient comme un mantra : <q>Ribondi si chak éprèv, toudi pa an diko la.</q></p>
+<div class="more"><p>Derrière, il y a la vie de <b>XOLO</b> : percussionniste de gwoka, Guadeloupéen installé à Lisbonne depuis dix ans, créateur de la chaîne Ehk Lounge. Ces dernières années ont fait la une chez lui : la chaîne mise à l'arrêt après le Covid, un mariage à Sintra, un nourrisson hospitalisé, un deuil, un burnout, des débuts de freelance à la dure.</p>
+<p>Au milieu du clip, ces gros titres tombent sur le sol et s'empilent, comme une revue de presse de sa propre vie. La chanson ne s'apitoie pas : le refrain <q>Win Win Win</q> fait de chaque épreuve une victoire.</p>
+<p><b>XOLO ne chante plus, il dirige.</b> Il écrit, compose et arrange ; c'est <b>Yazaime</b>, une vocaliste créée avec l'IA, qui porte ses mots en créole. Le clip suit la même logique : un personnage en noir et blanc, bonnet et veste peinte BYXOLO, généré avec Google Flow et monté sur le tempo.</p>
+<p>Pas du zouk : de l'<b>Urban Soul Creole</b>, entre néo-soul et rythmes caribéens. Et une transparence totale sur l'IA, parce que manquer de temps ne retire ni talent ni ambition.</p></div>
+<button class="rd" type="button" id="rd">Lire l'histoire complète</button>`;
+const PLAT = ['YouTube', 'Apple Music', 'Spotify', 'Deezer'];
+const ABOUT = 'Tomber, se relever, repartir plus fort. <b>OWASHASHA</b> est un titre en créole guadeloupéen, chanté par <b>Yazaime</b> et composé par <b>XOLO</b> avec l\'IA, en toute transparence.';
+function render(){
+  const after = location.hash !== '#avant';
+  document.getElementById('date').textContent = after ? 'Disponible maintenant' : 'Sortie le 27.11.2026 · 19 h (Paris)'; const clipLive = Date.now() >= Date.parse('2026-11-27T18:00:00Z');
+  document.getElementById('hdate').textContent = after ? (clipLive ? 'Disponible maintenant · clip en ligne' : 'Disponible maintenant · clip ce soir 19 h (Paris)') : 'Clip le 27.11 · 19 h (Paris)';
+  const pr = document.getElementById('primary');
+  pr.innerHTML = after ? (clipLive ? '<a class="cta" href="https://youtu.be/ntjHAsZvC4Y" target="_blank" rel="noopener">▶ Regarder le clip</a>' : '<a class="cta" href="https://youtu.be/ntjHAsZvC4Y" target="_blank" rel="noopener">▶ Première du clip ce soir · 19 h (Paris)</a><p class="sub">Le son est déjà dispo en streaming juste en dessous.</p>')
+    : `<a class="cta" href="https://youtu.be/ntjHAsZvC4Y" target="_blank" rel="noopener">▶ Première YouTube · 27.11 · 19 h (Paris)</a><p class="sub">Ouvre la Première et touche « Me prévenir » pour recevoir le rappel.</p>`;
+  document.getElementById('lh').textContent = after ? 'Écouter' : 'Pre-save · écoute dès le 27.11';
+  document.getElementById('links').innerHTML = PLAT.filter(p => after || p !== 'YouTube').map(p => {
+    const YT = 'https://youtu.be/ntjHAsZvC4Y';
+    const PS = {Spotify:'https://api.ffm.to/sl/e/ps/owashasha-aka-win-win?cd=eyJ1YSI6eyJ1YSI6IiIsImJyb3dzZXIiOnt9LCJjcHUiOnt9LCJkZXZpY2UiOnt9LCJlbmdpbmUiOnt9LCJvcyI6e319LCJjbGllbnQiOnsicmlkIjoiNDVjYzE1YzItMDQ3MC00ZWM1LTgzMjItN2RiNjYyY2NjYThiIiwic2lkIjoiNzFhMTFmNTAtNDY5Yy00ZjBmLWFkYTUtZTNjMDIxZTFlNmMyIiwiaXAiOm51bGwsInJlZiI6IiIsImhvc3QiOiJkaXR0by5mbSIsImxhbmciOm51bGwsImlwQ291bnRyeSI6IkZSIn0sImlzV2VicFN1cHBvcnRlZCI6ZmFsc2UsImdkcHJFbmZvcmNlIjpmYWxzZSwiY291bnRyeUNvZGUiOiJGUiIsImlzQm90IjpmYWxzZSwidXNlQWZmIjoib3JpZ2luIiwidmlkIjoiYWE5NGQxMzItNTk5Ni00Mzg3LTk4N2QtZjIzY2QyM2UxMzdiIiwiaWQiOiI2YjA1YjE1MjM5MDAwMDExMDA5MDc4ZGEiLCJwcnYiOmZhbHNlLCJpc1ByZVIiOnRydWUsInR6byI6bnVsbCwiY2giOm51bGwsImFuIjpudWxsLCJkZXN0VXJsIjoiaHR0cHM6Ly9hY2NvdW50cy5zcG90aWZ5LmNvbS9hdXRob3JpemU/Y2xpZW50X2lkPTY2ZDNjZGI0NDgwNzRhMGQ4OGU5YjA4YmFhZjJmM2Q3JnJlc3BvbnNlX3R5cGU9Y29kZSZyZWRpcmVjdF91cmk9aHR0cHMlM0ElMkYlMkZhcGkuZmZtLnRvJTJGd2ViaG9vayUyRnNwb3RpZnklMkZhdXRob3JpemUmc2NvcGU9dXNlci1yZWFkLXByaXZhdGUlMjB1c2VyLXJlYWQtYmlydGhkYXRlJTIwdXNlci1yZWFkLWVtYWlsJTIwdXNlci1saWJyYXJ5LW1vZGlmeSUyMHVzZXItbGlicmFyeS1yZWFkJTIwdXNlci1yZWFkLXJlY2VudGx5LXBsYXllZCUyMHVzZXItZm9sbG93LXJlYWQlMjB1c2VyLWZvbGxvdy1tb2RpZnklMjB1c2VyLXRvcC1yZWFkJTIwcGxheWxpc3QtbW9kaWZ5LXB1YmxpYyUyMHBsYXlsaXN0LXJlYWQtcHJpdmF0ZSUyMHBsYXlsaXN0LW1vZGlmeS1wcml2YXRlJnN0YXRlPWV5SmtZa3hwYm10SlpDSTZJalppTURWaU1UVXlNemt3TURBd01URXdNRGt3Tnpoa1lTSXNJbUZqZEdsdmJsUjVjR1VpT201MWJHd3NJbU4wWVNJNklsQnlaUzFUWVhabElpd2lkWE5sY2tOdmRXNTBjbmtpT2lKR1VpSXNJbk5vYjNKMFNXUWlPaUp2ZDJGemFHRnphR0V0WVd0aExYZHBiaTEzYVc0aUxDSmtiMjFoYVc0aU9pSm9kSFJ3Y3pvdkwyUnBkSFJ2TG1adElpd2ljMlZ5ZG1salpVNWhiV1VpT2lKemNHOTBhV1o1SWl3aWNISnZaSFZqZENJNkluTnRZWEowYkdsdWF5SXNJbkpsWkdseVpXTjBWWEpwSWpvaWFIUjBjSE02THk5a2FYUjBieTVtYlM5dmQyRnphR0Z6YUdFdFlXdGhMWGRwYmkxM2FXNHZjSEpsYzJGMlpXTmhiR3hpWVdOcklpd2labUZzYkdKaFkydFZjbXdpT201MWJHd3NJbWx6VUhKbFVtVnNaV0Z6WlNJNmRISjFaU3dpYVhOR2RYUjFjbVZTWld4bFlYTmxJanAwY25WbExDSmhjblJwYzNSSlpDSTZJalppTURWaU1UVXdNbUl3TURBd01UY3dNR1E1TjJZd09TSXNJbUZ5ZEdsemRFOTNibVZ5SWpvaU5tSXdOV0l4TkdZeVpUQXdNREF4TmpBd09ERXpOV1E1SWl3aVlXTjBhVzl1U1dRaU9tNTFiR3dzSW1ka2NISkZibVp2Y21ObElqcG1ZV3h6WlN3aWJHbHVhMVI1Y0dVaU9tNTFiR3dzSW5WelpYSkpVQ0k2Ym5Wc2JDd2ljbVYzWVhKa1ZYTmxja2xrSWpwdWRXeHNMQ0p5WldabGNuSmhiRWxrSWpwdWRXeHNMQ0oxZFdsa0lqb2lZV0U1TkdReE16SXROVGs1TmkwME16ZzNMVGs0TjJRdFpqSXpZMlF5TTJVeE16ZGlJbjAmMTAxMWxqd0VIIiwic3J2YyI6InNwb3RpZnkiLCJwcm9kdWN0Ijoic21hcnRsaW5rIiwic2hvcnRJZCI6Im93YXNoYXNoYS1ha2Etd2luLXdpbiIsImlzQXV0aG9yaXphdGlvblJlcXVpcmVkIjp0cnVlLCJvd25lciI6IjZiMDViMTRmMmUwMDAwMTYwMDgxMzVkOSIsInRlbmFudCI6IjZhYWJjNmYxMDBkYTRhNjMxMjVmNGM2NCIsImFyIjoiNmIwNWIxNTAyYjAwMDAxNzAwZDk3ZjA5IiwiaXNTaG9ydExpbmsiOmZhbHNlLCJuYXRpdmUiOmZhbHNlfQ==', Deezer:'https://api.ffm.to/sl/e/ps/owashasha-aka-win-win?cd=eyJ1YSI6eyJ1YSI6IiIsImJyb3dzZXIiOnt9LCJjcHUiOnt9LCJkZXZpY2UiOnt9LCJlbmdpbmUiOnt9LCJvcyI6e319LCJjbGllbnQiOnsicmlkIjoiNDVjYzE1YzItMDQ3MC00ZWM1LTgzMjItN2RiNjYyY2NjYThiIiwic2lkIjoiNzFhMTFmNTAtNDY5Yy00ZjBmLWFkYTUtZTNjMDIxZTFlNmMyIiwiaXAiOm51bGwsInJlZiI6IiIsImhvc3QiOiJkaXR0by5mbSIsImxhbmciOm51bGwsImlwQ291bnRyeSI6IkZSIn0sImlzV2VicFN1cHBvcnRlZCI6ZmFsc2UsImdkcHJFbmZvcmNlIjpmYWxzZSwiY291bnRyeUNvZGUiOiJGUiIsImlzQm90IjpmYWxzZSwidXNlQWZmIjoib3JpZ2luIiwidmlkIjoiYWE5NGQxMzItNTk5Ni00Mzg3LTk4N2QtZjIzY2QyM2UxMzdiIiwiaWQiOiI2YjA1YjE1MjM5MDAwMDExMDA5MDc4ZGEiLCJwcnYiOmZhbHNlLCJpc1ByZVIiOnRydWUsInR6byI6bnVsbCwiY2giOm51bGwsImFuIjpudWxsLCJkZXN0VXJsIjoiaHR0cHM6Ly9jb25uZWN0LmRlZXplci5jb20vb2F1dGgvYXV0aC5waHA/YXBwX2lkPTE5MDMyMiZyZWRpcmVjdF91cmk9aHR0cHMlM0ElMkYlMkZhcGkuZmZtLnRvJTJGd2ViaG9vayUyRmRlZXplciUyRmF1dGhvcml6ZSZwZXJtcz1lbWFpbCUyQ2Jhc2ljX2FjY2VzcyUyQ29mZmxpbmVfYWNjZXNzJTJDbWFuYWdlX2xpYnJhcnklMkNtYW5hZ2VfY29tbXVuaXR5JTJDbGlzdGVuaW5nX2hpc3Rvcnkmc3RhdGU9ZXlKa1lreHBibXRKWkNJNklqWmlNRFZpTVRVeU16a3dNREF3TVRFd01Ea3dOemhrWVNJc0ltRmpkR2x2YmxSNWNHVWlPbTUxYkd3c0ltTjBZU0k2SWxCeVpTMVRZWFpsSWl3aWRYTmxja052ZFc1MGNua2lPaUpHVWlJc0luTm9iM0owU1dRaU9pSnZkMkZ6YUdGemFHRXRZV3RoTFhkcGJpMTNhVzRpTENKa2IyMWhhVzRpT2lKb2RIUndjem92TDJScGRIUnZMbVp0SWl3aWMyVnlkbWxqWlU1aGJXVWlPaUprWldWNlpYSWlMQ0p3Y205a2RXTjBJam9pYzIxaGNuUnNhVzVySWl3aWNtVmthWEpsWTNSVmNta2lPaUpvZEhSd2N6b3ZMMlJwZEhSdkxtWnRMMjkzWVhOb1lYTm9ZUzFoYTJFdGQybHVMWGRwYmk5d2NtVnpZWFpsWTJGc2JHSmhZMnNpTENKbVlXeHNZbUZqYTFWeWJDSTZiblZzYkN3aWFYTlFjbVZTWld4bFlYTmxJanAwY25WbExDSnBjMFoxZEhWeVpWSmxiR1ZoYzJVaU9uUnlkV1VzSW1GeWRHbHpkRWxrSWpvaU5tSXdOV0l4TlRBeVlqQXdNREF4TnpBd1pEazNaakE1SWl3aVlYSjBhWE4wVDNkdVpYSWlPaUkyWWpBMVlqRTBaakpsTURBd01ERTJNREE0TVRNMVpEa2lMQ0poWTNScGIyNUpaQ0k2Ym5Wc2JDd2laMlJ3Y2tWdVptOXlZMlVpT21aaGJITmxMQ0pzYVc1clZIbHdaU0k2Ym5Wc2JDd2lkWE5sY2tsUUlqcHVkV3hzTENKeVpYZGhjbVJWYzJWeVNXUWlPbTUxYkd3c0luSmxabVZ5Y21Gc1NXUWlPbTUxYkd3c0luVjFhV1FpT2lKaFlUazBaREV6TWkwMU9UazJMVFF6T0RjdE9UZzNaQzFtTWpOalpESXpaVEV6TjJJaWZRIiwic3J2YyI6ImRlZXplciIsInByb2R1Y3QiOiJzbWFydGxpbmsiLCJzaG9ydElkIjoib3dhc2hhc2hhLWFrYS13aW4td2luIiwiaXNBdXRob3JpemF0aW9uUmVxdWlyZWQiOnRydWUsIm93bmVyIjoiNmIwNWIxNGYyZTAwMDAxNjAwODEzNWQ5IiwidGVuYW50IjoiNmFhYmM2ZjEwMGRhNGE2MzEyNWY0YzY0IiwiYXIiOiI2YjA1YjE1MDJiMDAwMDE3MDBkOTdmMDkiLCJpc1Nob3J0TGluayI6ZmFsc2UsIm5hdGl2ZSI6ZmFsc2V9', 'Apple Music':'https://api.ffm.to/sl/e/ps/owashasha-aka-win-win?cd=eyJ1YSI6eyJ1YSI6IiIsImJyb3dzZXIiOnt9LCJjcHUiOnt9LCJkZXZpY2UiOnt9LCJlbmdpbmUiOnt9LCJvcyI6e319LCJjbGllbnQiOnsicmlkIjoiOWE0NDg4MTAtMTk3NC00YjU2LTljYTItZGZhYTQ4ODU4MjRhIiwic2lkIjoiYTljNzU0OWQtZGE4MS00YTMyLWEzZmUtYzMxMzBkMmI4ZTE5IiwiaXAiOm51bGwsInJlZiI6IiIsImhvc3QiOiJkaXR0by5mbSIsImxhbmciOm51bGwsImlwQ291bnRyeSI6IkZSIn0sImlzV2VicFN1cHBvcnRlZCI6ZmFsc2UsImdkcHJFbmZvcmNlIjpmYWxzZSwiY291bnRyeUNvZGUiOiJGUiIsImlzQm90IjpmYWxzZSwidXNlQWZmIjoib3JpZ2luIiwidmlkIjoiYTMyODc4YjctMTI1OC00MTgwLTk2ZjctYTE4NjRkZTg3NzM0IiwiaWQiOiI2YjA1YjE1MjM5MDAwMDExMDA5MDc4ZGEiLCJwcnYiOmZhbHNlLCJpc1ByZVIiOnRydWUsInR6byI6bnVsbCwiY2giOm51bGwsImFuIjpudWxsLCJkZXN0VXJsIjoiaHR0cHM6Ly9hcGkuZmZtLnRvL3dlYmhvb2svYXBwbGUvYXV0aG9yaXplP3N0YXRlPWV5SmtZa3hwYm10SlpDSTZJalppTURWaU1UVXlNemt3TURBd01URXdNRGt3Tnpoa1lTSXNJbUZqZEdsdmJsUjVjR1VpT201MWJHd3NJbU4wWVNJNklsQnlaUzFCWkdRaUxDSjFjMlZ5UTI5MWJuUnllU0k2SWtaU0lpd2ljMmh2Y25SSlpDSTZJbTkzWVhOb1lYTm9ZUzFoYTJFdGQybHVMWGRwYmlJc0ltUnZiV0ZwYmlJNkltaDBkSEJ6T2k4dlpHbDBkRzh1Wm0waUxDSnpaWEoyYVdObFRtRnRaU0k2SW1Gd2NHeGxJaXdpY0hKdlpIVmpkQ0k2SW5OdFlYSjBiR2x1YXlJc0luSmxaR2x5WldOMFZYSnBJam9pYUhSMGNITTZMeTlrYVhSMGJ5NW1iUzl2ZDJGemFHRnphR0V0WVd0aExYZHBiaTEzYVc0dmNISmxjMkYyWldOaGJHeGlZV05ySWl3aVptRnNiR0poWTJ0VmNtd2lPbTUxYkd3c0ltbHpVSEpsVW1Wc1pXRnpaU0k2ZEhKMVpTd2lhWE5HZFhSMWNtVlNaV3hsWVhObElqcDBjblZsTENKaGNuUnBjM1JKWkNJNklqWmlNRFZpTVRVd01tSXdNREF3TVRjd01HUTVOMll3T1NJc0ltRnlkR2x6ZEU5M2JtVnlJam9pTm1Jd05XSXhOR1l5WlRBd01EQXhOakF3T0RFek5XUTVJaXdpWVdOMGFXOXVTV1FpT201MWJHd3NJbWRrY0hKRmJtWnZjbU5sSWpwbVlXeHpaU3dpYkdsdWExUjVjR1VpT201MWJHd3NJblZ6WlhKSlVDSTZiblZzYkN3aWNtVjNZWEprVlhObGNrbGtJanB1ZFd4c0xDSnlaV1psY25KaGJFbGtJanB1ZFd4c0xDSjFkV2xrSWpvaVlUTXlPRGM0WWpjdE1USTFPQzAwTVRnd0xUazJaamN0WVRFNE5qUmtaVGczTnpNMEluMCIsInNydmMiOiJhcHBsZSIsInByb2R1Y3QiOiJzbWFydGxpbmsiLCJzaG9ydElkIjoib3dhc2hhc2hhLWFrYS13aW4td2luIiwiaXNBdXRob3JpemF0aW9uUmVxdWlyZWQiOnRydWUsIm93bmVyIjoiNmIwNWIxNGYyZTAwMDAxNjAwODEzNWQ5IiwidGVuYW50IjoiNmFhYmM2ZjEwMGRhNGE2MzEyNWY0YzY0IiwiYXIiOiI2YjA1YjE1MDJiMDAwMDE3MDBkOTdmMDkiLCJpc1Nob3J0TGluayI6ZmFsc2UsIm5hdGl2ZSI6ZmFsc2V9'};
+    const pre = !after && !!PS[p];
+    const LIVE = {Spotify:'https://open.spotify.com/track/2vHSkMKw7AaBM4QL6HS4rJ', Deezer:'https://www.deezer.com/track/4435658501'};
+    if (after && p !== 'YouTube') { return LIVE[p] ? `<a class="ln" href="${LIVE[p]}" target="_blank" rel="noopener">${LOGO[p]}<span class="nm">${p}</span><span class="bt">Écouter</span></a>` : `<a class="ln soon" href="#" aria-disabled="true">${LOGO[p]}<span class="nm">${p}</span><span class="bt">Bientôt</span></a>`; }
+    const lab = after ? (p === 'YouTube' ? 'Regarder' : 'Écouter') : (p === 'YouTube' ? 'Rappel' : (p === 'Apple Music' ? 'Pre-add' : (pre ? 'Pre-save' : 'Le 27.11')));
+    return `<a class="ln${p === 'YouTube' ? ' yt' : (after || pre ? '' : ' soon')}" href="${p === 'YouTube' ? YT : (pre ? PS[p] : '#')}"${(pre || p === 'YouTube') ? ' target="_blank" rel="noopener"' : ''}>${LOGO[p]}<span class="nm">${p}</span><span class="bt">${lab}</span></a>`;
+  }).join('');
+}
+render(); window.addEventListener('hashchange', render);
+const st = document.getElementById('story'); st.innerHTML = STORY;
+document.getElementById('rd').addEventListener('click', e => { const o = st.classList.toggle('open'); e.currentTarget.textContent = o ? 'Réduire' : 'Lire l\'histoire complète'; });
+</script>
+</body>
+</html>
