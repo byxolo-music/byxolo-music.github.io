@@ -94,6 +94,9 @@ h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft
  #primary{order:1}#lh{order:2;margin-top:14px}#links{order:3}.clip{order:4;margin-top:22px}#story{order:5;margin-top:6px}.soc{order:6}.cred{order:7}
  .story h3{margin-top:0}
 }
+.clip #yt,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.unm{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);border:1.5px solid var(--red);border-radius:24px;background:rgba(20,17,16,.88);color:var(--paper);font:700 14px var(--body);padding:10px 16px;cursor:pointer}
+.unm[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -108,7 +111,7 @@ h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft
   <header><h1>OWASHASHA</h1><div class="meta">aka Win Win · XOLO · Yazaime BY XOLO <span>· Urban Soul Creole</span></div><div class="date" id="date"></div></header>
   <div class="grid">
     <div>
-      <div class="clip"><iframe src="https://www.youtube.com/embed/ntjHAsZvC4Y?rel=0&playsinline=1" title="OWASHASHA (aka Win Win) · Yazaime BY XOLO · clip officiel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+      <div class="clip"><div id="yt"></div><button class="unm" id="unm" type="button">🔊 Activer le son</button></div>
       <div class="story" id="story"></div>
     </div>
     <div>
@@ -162,6 +165,20 @@ function render(){
 render(); window.addEventListener('hashchange', render);
 const st = document.getElementById('story'); st.innerHTML = STORY;
 document.getElementById('rd').addEventListener('click', e => { const o = st.classList.toggle('open'); e.currentTarget.textContent = o ? 'Réduire' : 'Lire l\'histoire complète'; });
+</script>
+<script>
+{
+let P, on=false;
+const b=document.getElementById('unm');
+function sound(){ if(!P||on) return; try{P.unMute();P.setVolume(100);P.playVideo();on=true;b.hidden=true;}catch(e){} }
+window.onYouTubeIframeAPIReady=function(){
+  P=new YT.Player('yt',{videoId:'ntjHAsZvC4Y',playerVars:{autoplay:1,mute:1,playsinline:1,rel:0},
+    events:{onReady:e=>{e.target.mute();e.target.playVideo();}}});
+};
+b.addEventListener('click',e=>{e.stopPropagation();sound();});
+['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,sound,{capture:true}));
+const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
+}
 </script>
 </body>
 </html>
